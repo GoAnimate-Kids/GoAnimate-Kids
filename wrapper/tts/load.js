@@ -26,7 +26,7 @@ const processVoice = (voiceName, text) => {
     return new Promise((res, rej) => {
         const voice = voices[voiceName];
         switch (voice.source) {
-        case "polly": { // working, stops working after some time
+			case "polly": { // working, stops working after some time
                 var query = new URLSearchParams({
                     voice: voice.arg,
                     text: text
@@ -40,7 +40,7 @@ const processVoice = (voiceName, text) => {
                     },
                 },
 				(r) => {
-					var buffers = [];
+					let buffers = [];
 					r.on("data", (d) => buffers.push(d));
 					r.on("end", () => {
 						const json = JSON.parse(body);
@@ -57,47 +57,48 @@ const processVoice = (voiceName, text) => {
 				);
 				break;
 			}
-        case "vocalware": { // working
-                var[eid, lid, vid] = voice.arg;
-                var cs = md5(`${eid}${lid}${vid}${text}1mp35883747uetivb9tb8108wfj`);
-                var q = new URLSearchParams({
-                    EID: voice.arg[0],
-                    LID: voice.arg[1],
-                    VID: voice.arg[2],
-                    TXT: text,
-                    EXT: "mp3",
-                    IS_UTF8: 1,
-                    ACC: 5883747,
-                    cache_flag: 3,
-                    CS: cs,
-                }).toString();
-                var req = https.get({
-                    host: "cache-a.oddcast.com",
-                    path: `/tts/gen.php?${q}`,
-                    headers: {
-                        Referer: "https://www.oddcast.com/",
-                        Origin: "https://www.oddcast.com/",
-                        "User-Agent": userAgent,
-                    },
-                },
-                        (r) => {
-                    var buffers = [];
-                    r.on("data", (d) => buffers.push(d));
-                    r.on("end", () => res(Buffer.concat(buffers)));
-                    r.on("error", rej);
-                });
-                break;
-            }
-        }
+			case "vocalware": { // working
+				var[eid, lid, vid] = voice.arg;
+				var cs = md5(`${eid}${lid}${vid}${text}1mp35883747uetivb9tb8108wfj`);
+				var q = new URLSearchParams({
+					EID: voice.arg[0],
+					LID: voice.arg[1],
+					VID: voice.arg[2],
+					TXT: text,
+					EXT: "mp3",
+					IS_UTF8: 1,
+					ACC: 5883747,
+					cache_flag: 3,
+					CS: cs,
+				}).toString();
+				var req = https.get({
+					host: "cache-a.oddcast.com",
+					path: `/tts/gen.php?${q}`,
+					headers: {
+						Referer: "https://www.oddcast.com/",
+						Origin: "https://www.oddcast.com/",
+						"User-Agent": userAgent,
+					},
+				},
+				(r) => {
+					var buffers = [];
+					r.on("data", (d) => buffers.push(d));
+					r.on("end", () => res(Buffer.concat(buffers)));
+					r.on("error", rej);
+				});	
+            break;
+			}
+		}
     }
+}
 
-        /**
-         * @param {import("http").IncomingMessage} req
-         * @param {import("http").ServerResponse} res
-         * @param {import("url").UrlWithParsedQuery} url
-         * @returns {boolean}
-         */
-        module.exports = async function (req, res, url) {
+    /**
+     * @param {import("http").IncomingMessage} req
+     * @param {import("http").ServerResponse} res
+     * @param {import("url").UrlWithParsedQuery} url
+     * @returns {boolean}
+     */
+    module.exports = async function (req, res, url) {
         if (req.method != "POST" || url.pathname != "/goapi/convertTextToSoundAsset/")
             return;
         const {
