@@ -41,12 +41,12 @@ const processVoice = (voiceName, text) => {
                     },
                 },
                         (r) => {
-                    var buffers = [];
+                    let buffers = [];
                     r.on("data", (d) => buffers.push(d));
                     r.on("error", rej);
                     r.on("end", () => {
                         try {
-                            var json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
+                            const json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
                             if (!json.success) {
                                 return rej(new Error("Streamlabs error: " + json.message));
                             }
