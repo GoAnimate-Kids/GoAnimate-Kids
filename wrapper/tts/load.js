@@ -26,12 +26,11 @@ const processVoice = (voiceName, text) => {
     return new Promise((res, rej) => {
         const voice = voices[voiceName];
         switch (voice.source) {
-        case "polly": {
+        case "polly": { // working, stops working after some time
                 var query = new URLSearchParams({
                     voice: voice.arg,
-                    text: text,
+                    text: text
                 }).toString();
-
                 var req = https.request({
                     hostname: "streamlabs.com",
                     path: `/polly/speak?${query}`,
@@ -40,19 +39,24 @@ const processVoice = (voiceName, text) => {
                         Referer: "https://streamlabs.com",
                     },
                 },
-                        (r) => {
-                    let buffers = [];
-                    r.on("data", (d) => buffers.push(d));
-                    r.on("error", rej);
-                    r.on("end", () => {
-                        const json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
-                        if (!json.success) {
-                            return rej(new Error("Streamlabs error: " + json.message));
-                        }
+				(r) => {
+					var buffers = [];
+					r.on("data", (d) => buffers.push(d));
+					r.on("end", () => {
+						const json = JSON.parse(body);
+						if (!json.success) {
+							return rej("Streamlabs error: " + json.message);
+						}
+						const url = json.speak_url;
+						https.get(url, resolve);
+					};
+                       .then(res)
+                       .catch(rej);
                     });
-                });
-                break;
-            }
+					r.on("error", rej);
+				);
+				break;
+			}
         case "vocalware": { // working
                 var[eid, lid, vid] = voice.arg;
                 var cs = md5(`${eid}${lid}${vid}${text}1mp35883747uetivb9tb8108wfj`);
