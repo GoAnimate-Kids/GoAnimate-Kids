@@ -26,78 +26,89 @@ const processVoice = (voiceName, text) => {
     return new Promise((res, rej) => {
         const voice = voices[voiceName];
         switch (voice.source) {
-        case "polly": { // working, stops working after some time
+        case "polly": {
                 const query = new URLSearchParams({
                     voice: voice.arg,
                     text: text
                 }).toString();
-                var req = https.request({
+
+                const req = https.request({
                     hostname: "streamlabs.com",
                     path: `/polly/speak?${query}`,
                     method: "POST",
                     headers: {
-                        Referer: "https://streamlabs.com",
+                        Referer: "https://streamlabs.com"
+                    }
+                },
+                        (r) => {
+                    const buffers = [];
+                    r.on("data", (d) => buffers.push(d));
+                    r.on("error", rej);
+                    r.on("end", () => {
+                        try {
+                            const json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
+                            if (!json.success) {
+                                return rej(new Error("Streamlabs error: " + json.message));
+                            }
+
+                            const audioReq = https.get(json.speak_url, (audioResponse) => {
+                                const audioBuffers = [];
+                                audioResponse.on("data", (d) => audioBuffers.push(d));
+                                audioResponse.on("error", rej);
+                                audioResponse.on("end", () => res(Buffer.concat(audioBuffers)));
+                            });
+                            audioReq.on("error", rej);
+                        } catch (err) {
+                            rej(err);
+                        }
+                    });
+                });
+
+                req.on("error", rej);
+                req.end();
+                break;
+            }
+        case "vocalware": { // working
+                var[eid, lid, vid] = voice.arg;
+                var cs = md5(`${eid}${lid}${vid}${text}1mp35883747uetivb9tb8108wfj`);
+                var q = new URLSearchParams({
+                    EID: voice.arg[0],
+                    LID: voice.arg[1],
+                    VID: voice.arg[2],
+                    TXT: text,
+                    EXT: "mp3",
+                    IS_UTF8: 1,
+                    ACC: 5883747,
+                    cache_flag: 3,
+                    CS: cs,
+                }).toString();
+                var req = https.get({
+                    host: "cache-a.oddcast.com",
+                    path: `/tts/gen.php?${q}`,
+                    headers: {
+                        Referer: "https://www.oddcast.com/",
+                        Origin: "https://www.oddcast.com/",
+                        "User-Agent": userAgent,
                     },
                 },
                         (r) => {
                     var buffers = [];
                     r.on("data", (d) => buffers.push(d));
-                    r.on("end", () => {
-                        const json = JSON.parse(body);
-                        if (!json.success) {
-                            return rej("Streamlabs error: " + json.message);
-                        }
-                        const url = json.speak_url;
-                        https.get(url, resolve);
-                    };
-                        .then(res)
-                        .catch(rej);
-                    });
-                r.on("error", rej);
-            });
-            break;
-        }
-		case "vocalware": { // working
-            var[eid, lid, vid] = voice.arg;
-            var cs = md5(`${eid}${lid}${vid}${text}1mp35883747uetivb9tb8108wfj`);
-            var q = new URLSearchParams({
-                EID: voice.arg[0],
-                LID: voice.arg[1],
-                VID: voice.arg[2],
-                TXT: text,
-                EXT: "mp3",
-                IS_UTF8: 1,
-                ACC: 5883747,
-                cache_flag: 3,
-                CS: cs,
-            }).toString();
-            var req = https.get({
-                host: "cache-a.oddcast.com",
-                path: `/tts/gen.php?${q}`,
-                headers: {
-                    Referer: "https://www.oddcast.com/",
-                    Origin: "https://www.oddcast.com/",
-                    "User-Agent": userAgent,
-                },
-            },
-                    (r) => {
-                var buffers = [];
-                r.on("data", (d) => buffers.push(d));
-                r.on("end", () => res(Buffer.concat(buffers)));
-                r.on("error", rej);
-            });
-            break;
+                    r.on("end", () => res(Buffer.concat(buffers)));
+                    r.on("error", rej);
+                });
+                break;
+            }
         }
     }
-}
 
-    /**
-     * @param {import("http").IncomingMessage} req
-     * @param {import("http").ServerResponse} res
-     * @param {import("url").UrlWithParsedQuery} url
-     * @returns {boolean}
-     */
-    module.exports = async function (req, res, url) {
+        /**
+         * @param {import("http").IncomingMessage} req
+         * @param {import("http").ServerResponse} res
+         * @param {import("url").UrlWithParsedQuery} url
+         * @returns {boolean}
+         */
+        module.exports = async function (req, res, url) {
         if (req.method != "POST" || url.pathname != "/goapi/convertTextToSoundAsset/")
             return;
         const {
