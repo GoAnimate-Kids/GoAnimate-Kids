@@ -29,14 +29,15 @@ const processVoice = (voiceName, text) => {
 			case "polly": { // working, stops working after some time
                 var query = new URLSearchParams({
                     voice: voice.arg,
-                    text: text
+                    text: text,
                 }).toString();
-                var req = https.request({
+                var req = https.get({
                     hostname: "streamlabs.com",
                     path: `/polly/speak?${query}`,
                     method: "POST",
                     headers: {
                         Referer: "https://streamlabs.com",
+						"User-Agent": userAgent,
                     },
                 },
 				(r) => {
@@ -52,9 +53,9 @@ const processVoice = (voiceName, text) => {
 					};
                        .then(res)
                        .catch(rej);
-                    });
+                    );
 					r.on("error", rej);
-				);
+				});
 				break;
 			}
 			case "vocalware": { // working
