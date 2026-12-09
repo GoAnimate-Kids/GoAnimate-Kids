@@ -25,41 +25,26 @@ const processVoice = (voiceName, text) => {
 		const voice = voices[voiceName];
 		switch (voice.source) {
 			case "polly": { // working, stops working after some time
-				// make sure it's under the char limit
-				text = text.substring(0, 2999);
-
-				const body = new URLSearchParams({
-					msg: text,
-					lang: voice.arg,
-					source: "ttsmp3"
+				const query = new URLSearchParams({
+					text: text,
+					voice: voice.arg
 				}).toString();
 				var req = https.request(
 					{
-						hostname: "ttsmp3.com",
-						port: "443",
-						path: "/makemp3_new.php",
+						hostname: "streamlabs.com",
+						path: `/polly/speak?${query}`,
 						method: "POST",
 						headers: {
-							"Content-Length": body.length,
-							"Content-type": "application/x-www-form-urlencoded"
-						}
+							Referer: "https://streamlabs.com"
+						},
 					},
 					(r) => {
-						let buffers = [];
+						var buffers = [];
 						r.on("data", (d) => buffers.push(d));
-						r.on("end", () => {
-							const json = JSON.parse(Buffer.concat(buffers).toString());
-							if (json.Error != 0) rej(json.Text);
-
-							get(json.URL)
-								.then(res)
-								.catch(rej);
-						});
+						r.on("end", () => res(Buffer.concat(buffers)));
 						r.on("error", rej);
 					}
 				);
-				req.write(body);
-				req.end();
 				break;
 			}
 			case "vocalware": { // working
