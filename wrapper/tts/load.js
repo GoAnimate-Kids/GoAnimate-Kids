@@ -41,7 +41,7 @@ const processVoice = (voiceName, text) => {
                     },
                 },
 				(r) => {
-					let buffers = [];
+					var buffers = [];
 					r.on("data", (d) => buffers.push(d));
 					r.on("end", () => {
 						const json = JSON.parse(body);
@@ -50,12 +50,9 @@ const processVoice = (voiceName, text) => {
 						}
 						const url = json.speak_url;
 						https.get(url, resolve);
-					};
-                       .then(res)
-                       .catch(rej);
-                    );
+					});
 					r.on("error", rej);
-				});
+			    });
 				break;
 			}
 			case "vocalware": { // working
@@ -90,7 +87,7 @@ const processVoice = (voiceName, text) => {
             break;
 			}
 		}
-    }
+    });
 }
 
     /**
