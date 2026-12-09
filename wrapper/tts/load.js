@@ -36,8 +36,7 @@ const processVoice = (voiceName, text) => {
                     path: `/polly/speak?${query}`,
                     method: "POST",
                     headers: {
-                        Referer: "https://streamlabs.com",
-						"User-Agent": userAgent,
+                        Referer: "https://streamlabs.com"
                     },
                 },
 				(r) => {
