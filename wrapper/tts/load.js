@@ -27,32 +27,32 @@ const processVoice = (voiceName, text) => {
         const voice = voices[voiceName];
         switch (voice.source) {
         case "polly": {
-                const query = new URLSearchParams({
+                var query = new URLSearchParams({
                     voice: voice.arg,
-                    text: text
+                    text: text,
                 }).toString();
 
-                const req = https.request({
+                var req = https.request({
                     hostname: "streamlabs.com",
                     path: `/polly/speak?${query}`,
                     method: "POST",
                     headers: {
-                        Referer: "https://streamlabs.com"
-                    }
+                        Referer: "https://streamlabs.com",
+                    },
                 },
                         (r) => {
-                    const buffers = [];
+                    var buffers = [];
                     r.on("data", (d) => buffers.push(d));
                     r.on("error", rej);
                     r.on("end", () => {
                         try {
-                            const json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
+                            var json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
                             if (!json.success) {
                                 return rej(new Error("Streamlabs error: " + json.message));
                             }
 
-                            const audioReq = https.get(json.speak_url, (audioResponse) => {
-                                const audioBuffers = [];
+                            var audioReq = https.get(json.speak_url, (audioResponse) => {
+                                var audioBuffers = [];
                                 audioResponse.on("data", (d) => audioBuffers.push(d));
                                 audioResponse.on("error", rej);
                                 audioResponse.on("end", () => res(Buffer.concat(audioBuffers)));
@@ -63,9 +63,6 @@ const processVoice = (voiceName, text) => {
                         }
                     });
                 });
-
-                req.on("error", rej);
-                req.end();
                 break;
             }
         case "vocalware": { // working
