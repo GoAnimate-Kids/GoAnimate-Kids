@@ -41,7 +41,7 @@ const processVoice = (voiceName, text) => {
                     },
                 },
 				(r) => {
-					var buffers = [];
+					let buffers = [];
 					r.on("data", (d) => buffers.push(d));
 					r.on("end", () => {
 						const json = JSON.parse(body);
@@ -53,9 +53,9 @@ const processVoice = (voiceName, text) => {
 					};
                        .then(res)
                        .catch(rej);
-                    });
+                    );
 					r.on("error", rej);
-				);
+				});
 				break;
 			}
 			case "vocalware": { // working
