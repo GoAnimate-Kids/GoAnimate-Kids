@@ -45,21 +45,9 @@ const processVoice = (voiceName, text) => {
                     r.on("data", (d) => buffers.push(d));
                     r.on("error", rej);
                     r.on("end", () => {
-                        try {
-                            const json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
-                            if (!json.success) {
-                                return rej(new Error("Streamlabs error: " + json.message));
-                            }
-
-                            var audioReq = https.get(json.speak_url, (audioResponse) => {
-                                var audioBuffers = [];
-                                audioResponse.on("data", (d) => audioBuffers.push(d));
-                                audioResponse.on("error", rej);
-                                audioResponse.on("end", () => res(Buffer.concat(audioBuffers)));
-                            });
-                            audioReq.on("error", rej);
-                        } catch (err) {
-                            rej(err);
+                        const json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
+                        if (!json.success) {
+                            return rej(new Error("Streamlabs error: " + json.message));
                         }
                     });
                 });
