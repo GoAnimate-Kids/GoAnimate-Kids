@@ -26,36 +26,50 @@ const processVoice = (voiceName, text) => {
     return new Promise((res, rej) => {
         const voice = voices[voiceName];
         switch (voice.source) {
-        case "polly": { // working, stops working after some time
-                var query = new URLSearchParams({
+        case "polly": {
+                const query = new URLSearchParams({
                     voice: voice.arg,
                     text: text,
                 }).toString();
-                var req = https.get({
+
+                const request = https.request({
                     hostname: "streamlabs.com",
                     path: `/polly/speak?${query}`,
                     method: "POST",
                     headers: {
-                        Referer: "https://streamlabs.com"
+                        Referer: "https://streamlabs.com",
                     },
-                },
-                        (r) => {
-                    let buffers = [];
-                    r.on("data", (d) => buffers.push(d));
-                    r.on("end", () => {
-                        const json = JSON.parse(body);
-                        if (!json.success) {
-                            return rej("Streamlabs error: " + json.message);
+                }, (response) => {
+                    const buffers = [];
+
+                    response.on("data", (chunk) => buffers.push(chunk));
+                    response.on("error", rej);
+                    response.on("end", () => {
+                        if (response.statusCode < 200 || response.statusCode >= 300) {
+                            return rej(new Error(`Streamlabs returned HTTP ${response.statusCode}`));
                         }
-                        const url = json.speak_url;
-						https.get(url, res);
-						
-                        get(json.URL)
-                        .then(res)
-                        .catch(rej);
+
+                        let json;
+                        try {
+                            json = JSON.parse(Buffer.concat(buffers).toString("utf8"));
+                        } catch (err) {
+                            return rej(new Error(`Invalid Streamlabs response: ${err.message}`));
+                        }
+
+                        if (!json.success) {
+                            return rej(new Error("Streamlabs error: " + json.message));
+                        }
+
+                        if (!json.speak_url) {
+                            return rej(new Error("Streamlabs response is missing speak_url"));
+                        }
+
+                        get(json.speak_url).then(res).catch(rej);
                     });
-                    r.on("error", rej);
                 });
+
+                request.on("error", rej);
+                request.end();
                 break;
             }
         case "vocalware": { // working
