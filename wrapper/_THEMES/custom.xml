@@ -4078,6 +4078,18 @@
   <char id="4069" name="Untitled" cc_theme_id="family" thumbnail_url="thumbnails/kid_068.png" copyable="Y">
     <tags>family,_free,_cat:Kids,_tag:male</tags>
   </char>
+  <char id="17001" name="William - Winter" cc_theme_id="family" thumbnail_url="thumbnails/william_winter.png" copyable="Y">
+    <tags>family,_free,_cat:Kids,_tag:male</tags>
+  </char>
+  <char id="17002" name="Allison - Winter" cc_theme_id="family" thumbnail_url="thumbnails/allison.png_winter" copyable="Y">
+    <tags>family,_free,_cat:Kids,_tag:female</tags>
+  </char>
+  <char id="17003" name="Lucas - Winter" cc_theme_id="family" thumbnail_url="thumbnails/lucas_winter.png" copyable="Y">
+    <tags>family,_free,_cat:Kids,_tag:male</tags>
+  </char>
+  <char id="17004" name="Kendra - Winter" cc_theme_id="family" thumbnail_url="thumbnails/kendra_winter.png" copyable="Y">
+    <tags>family,_free,_cat:Kids,_tag:female</tags>
+  </char>
   <char id="4002" name="Bully" cc_theme_id="family" thumbnail_url="thumbnails/bully.png" copyable="Y">
     <tags>family,_free,_cat:Kids,_tag:male</tags>
   </char>
@@ -4277,6 +4289,9 @@
     <tags>family,_free,_cat:Casual,_tag:female</tags>
   </char>
   <char id="9082" name="Untitled" cc_theme_id="family" thumbnail_url="thumbnails/senior_005.png" copyable="Y">
+    <tags>family,_free,_cat:Casual,_tag:female</tags>
+  </char>
+  <char id="17005" name="Untitled" cc_theme_id="family" thumbnail_url="thumbnails/winter_casual_001.png" copyable="Y">
     <tags>family,_free,_cat:Casual,_tag:female</tags>
   </char>
   <char id="3005" name="Mr. Simpson" cc_theme_id="family" thumbnail_url="thumbnails/teacher_male.png" copyable="Y">
