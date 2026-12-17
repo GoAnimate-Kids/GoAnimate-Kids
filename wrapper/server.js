@@ -113,7 +113,7 @@ module.exports = function () {
 				res.end();
 			}
 		})
-		.listen(process.env.SERVER_PORT, console.log("Wrapper: Offline has started."));
+		.listen(process.env.SERVER_PORT, console.log("GoAnimate has started."));
 };
 
 // 1 year of 1.3.0 development
