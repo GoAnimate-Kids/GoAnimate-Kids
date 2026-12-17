@@ -4081,7 +4081,7 @@
   <char id="17001" name="William - Winter" cc_theme_id="family" thumbnail_url="thumbnails/william_winter.png" copyable="Y">
     <tags>family,_free,_cat:Kids,_tag:male</tags>
   </char>
-  <char id="17002" name="Allison - Winter" cc_theme_id="family" thumbnail_url="thumbnails/allison.png_winter" copyable="Y">
+  <char id="17002" name="Allison - Winter" cc_theme_id="family" thumbnail_url="thumbnails/allison_winter.png" copyable="Y">
     <tags>family,_free,_cat:Kids,_tag:female</tags>
   </char>
   <char id="17003" name="Lucas - Winter" cc_theme_id="family" thumbnail_url="thumbnails/lucas_winter.png" copyable="Y">
