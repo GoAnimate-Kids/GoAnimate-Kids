@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<theme id="western" name="Wild West" cc_theme_id="family">
+  <char id="3019" name="Cowboy" cc_theme_id="family" thumbnail_url="thumbnails/cowboy.png" copyable="Y">
+    <tags>family,_free,_cat:Ranch Workers</tags>
+  </char>
+</theme>
