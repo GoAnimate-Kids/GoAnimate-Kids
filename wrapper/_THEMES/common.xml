@@ -15569,7 +15569,7 @@
 	<prop id="wincard1.swf" name="Winning Poke" holdable="0" placeable="1" wearable="0" facing="left" thumb="" enable="Y" is_premium="N" aid="3228" money="0" sharing="0"/>
 	<prop id="foldedchair.swf" name="Folding chair" holdable="0" placeable="1" wearable="0" facing="left" thumb="" enable="Y" is_premium="N" aid="3229" money="0" sharing="0"/>
 	<prop id="secretfolder.swf" name="Secret Folder" holdable="1" placeable="1" wearable="0" facing="left" thumb="" enable="Y" is_premium="N" aid="3230" money="0" sharing="0" handstyle="flat"/>
-	<prop id="moneybag1.swf" name="Money Bag" holdable="1" placeable="1" wearable="0" facing="left" thumb="" enable="N" is_premium="N" aid="3231" money="0" sharing="0"/>
+	<prop id="moneybag1.swf" name="Money Bag" holdable="1" placeable="1" wearable="0" facing="left" thumb="" enable="Y" is_premium="N" aid="3231" money="0" sharing="0"/>
 	<prop id="cookies.swf" name="Cookies" holdable="1" placeable="1" wearable="0" facing="left" thumb="" enable="N" is_premium="N" aid="3232" money="0" sharing="0"/>
 	<prop id="jettoy.swf" name="Jet Toy" holdable="1" placeable="1" wearable="0" facing="left" thumb="" enable="Y" is_premium="N" aid="3233" money="0" sharing="0" handstyle="flat"/>
 	<prop id="milk.swf" name="Milk" holdable="1" placeable="1" wearable="0" facing="left" thumb="" enable="Y" is_premium="N" aid="3234" money="0" sharing="0" handstyle="flat"/>
